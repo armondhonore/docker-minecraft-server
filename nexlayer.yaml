@@ -1,0 +1,15 @@
+application:
+  name: custom-modded-minecraft
+  pods:
+    - name: mc-server
+      # Nexlayer will automatically build your Dockerfile into this image space
+      image: nexlayer.io/custom-modded-minecraft:latest
+      port: 25565
+      resources:
+        memory: 4096Mi
+        cpu: 2.0
+      # Critical for keeping your world data safe if the pod restarts
+      volumes:
+        - name: minecraft-data
+          mountPath: /data
+          size: 10Gi
